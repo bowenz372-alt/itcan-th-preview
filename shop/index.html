@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="description" content="iTCAN Shop Thailand · 泰国站首页互动预览，含 14 秒品牌短片"><meta property="og:type" content="website"><meta property="og:title" content="iTCAN Shop · 泰国站首页预览"><meta property="og:description" content="Hot Deals · 品牌短片 · 21 款门店与办公用品"><meta property="og:image" content="https://bowenz372-alt.github.io/itcan-th-preview/shop/cover.jpg"><link rel="icon" href="data:,"><title>iTCAN Shop · 品牌视频版</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#e9e9eb;overflow:hidden;width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body{display:grid;place-items:center}iframe{display:block;width:100%;height:100%;border:0;background:white}
+aside{position:fixed;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;box-shadow:0 3px 14px #0001;border:1px solid #0002;background:#fff;color:#161617;border-radius:24px;padding:3px;transition:opacity .2s;opacity:.83}aside:hover,aside:focus-within{opacity:1}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 12px inherit;font-size:12px;cursor:pointer;color:inherit;background:transparent;border:0;border-radius:20px;min-height:32px;padding:0 9px}
+button:hover{background:#f3f3f3}button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}#min{width:31px;padding:0;color:#626363}aside.mini #min,aside.mini span{display:none}aside.mini{opacity:.4}aside.mini:hover{opacity:1}
+@media(min-width:700px){body.mobile iframe{width:390px;height:min(844px,calc(100dvh - 42px));border-radius:22px;outline:7px solid #1c1c1e;box-shadow:0 15px 45px #10121625}}
+@media(max-width:699px){aside{display:none}}
+</style></head>
+<body>
+<iframe title="iTCAN Shop" id="page" src="store.html" allow="autoplay" allowfullscreen></iframe>
+<aside><button id="device" aria-label="预览手机布局" title="切换手机与电脑"></button><button id="min" aria-label="收起工具栏"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></aside>
+<script>
+const page=document.getElementById('page'),device=document.getElementById('device'),bar=document.querySelector('aside');
+
+function screenMode(m){document.body.classList.toggle('mobile',m);device.innerHTML='<svg viewBox="0 0 24 24">'+(m?'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-5 0h10"/>':'<rect x="5.5" y="2" width="13" height="20" rx="2.6"/><path d="M10 18.8h4"/>')+'</svg><span>'+(m?'电脑预览':'手机预览')+'</span>';device.setAttribute('aria-label',m?'预览电脑布局':'预览手机布局')}
+screenMode(location.hash.startsWith('#mobile'));
+function jumpToFilm(){
+ if(!['#film','#mobile-film'].includes(location.hash))return;
+ const doc=page.contentDocument,target=doc?.querySelector('#film');if(!target)return;
+ target.scrollIntoView({behavior:'instant',block:'center'});
+}
+page.addEventListener('load',jumpToFilm);window.addEventListener('load',jumpToFilm);window.addEventListener('hashchange',jumpToFilm);
+
+device.onclick=()=>{if(bar.classList.contains('mini'))bar.classList.remove('mini');else {const film=page.contentDocument?.querySelector('#film'),r=film?.getBoundingClientRect(),hh=page.clientHeight,keep=r&&r.top<hh*.55&&r.bottom>hh*.45;screenMode(!document.body.classList.contains('mobile'));if(keep)requestAnimationFrame(()=>film.scrollIntoView({behavior:'instant',block:'center'}))}};document.getElementById('min').onclick=()=>bar.classList.add('mini');
+</script></body></html>
